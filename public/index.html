@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Ecosystem Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise-layer"></div>
+    <main class="dashboard">
+      <header class="hero card">
+        <div>
+          <p class="eyebrow">Market Ecosystem</p>
+          <h1>市場の生態系を、ひと目で掴む。</h1>
+          <p class="subtitle">
+            時価総額×利益、国策追い風、シェアギャップ、財務規律を同時に重ねて
+            「次に伸びる企業」を直感で見抜くダッシュボード。
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span>注目テーマ温度</span>
+            <strong id="heatScore">--</strong>
+          </div>
+          <div class="stat-pill">
+            <span>PER乖離アラート</span>
+            <strong id="perAlertCount">--</strong>
+          </div>
+          <div class="stat-pill">
+            <span>決算接近銘柄</span>
+            <strong id="earningsSoonCount">--</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="toolbar card">
+        <div class="toolbar-group">
+          <p>テーマで絞り込み</p>
+          <div id="themeFilters" class="chip-row"></div>
+        </div>
+        <div class="toolbar-group">
+          <p>並び順</p>
+          <select id="sortSelect" class="select">
+            <option value="marketCap">時価総額順</option>
+            <option value="perGap">PER乖離順</option>
+            <option value="earnings">決算接近順</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="ecosystem card">
+        <div class="section-title">
+          <h2>コア・メトリクス：時価総額 × 利益 (PER)</h2>
+          <p>バブルサイズ=時価総額、縦軸=利益率、横軸=PER。期待値と実力の歪みを可視化。</p>
+        </div>
+        <div class="ecosystem-plot">
+          <div class="axis axis-x">← 割安 (PER低) / 割高 (PER高) →</div>
+          <div class="axis axis-y">利益率</div>
+          <div id="bubbleField" class="bubble-field"></div>
+        </div>
+      </section>
+
+      <section class="grid two-col">
+        <article class="card share-gauge">
+          <div class="section-title">
+            <h2>① 市場シェア・ゲージ</h2>
+            <p>市場全体に対して、日本上場企業がどこまで取り込めているかを瞬時に把握。</p>
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-outer">
+              <div id="gaugeInner" class="gauge-inner"></div>
+            </div>
+            <div class="gauge-labels">
+              <p>外側: 市場総額 <strong id="totalMarketValue">--</strong></p>
+              <p>内側: 上場企業売上 <strong id="listedRevenueValue">--</strong></p>
+            </div>
+          </div>
+          <div id="shareInsight" class="insight"></div>
+        </article>
+
+        <article class="card budget-heatmap">
+          <div class="section-title">
+            <h2>② 国家予算・公共案件ヒートマップ</h2>
+            <p>予算の追い風と官公庁売上比率を重ねて、国策連動の強さを可視化。</p>
+          </div>
+          <div id="heatmapGrid" class="heatmap-grid"></div>
+        </article>
+      </section>
+
+      <section class="card cleansing-view">
+        <div class="section-title">
+          <h2>③ 財務クレンジング・ビュー</h2>
+          <p>ノイズを削ぎ落とし、販管費規律・業界KPI・決算タイミングを圧縮表示。</p>
+        </div>
+        <div id="financeGrid" class="finance-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>ドリルダウン検索 & ナラティブ</h2>
+          <p>カテゴリをクリックすると時価総額順で再配置。難しい用語は一言ナラティブで解説。</p>
+        </div>
+        <div id="companyTable" class="company-table"></div>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

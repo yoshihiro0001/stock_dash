@@ -1,0 +1,11 @@
+{
+  "name": "stock-dash",
+  "version": "1.0.0",
+  "description": "Market ecosystem dashboard prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "UNLICENSED"
+}
